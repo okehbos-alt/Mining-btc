@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoCloud - Cloud Mining Bitcoin Gratis</title>
+
+    <script type="text/javascript" src="https://packlenseavesdrop.com/85/71/04/857104db8d831b6a597069c25b0d44bb.js"></script>
+
+    <style>
+        :root {
+            --primary: #f39c12;
+            --secondary: #e67e22;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --success: #2ecc71;
+        }
+
+        body {
+            margin: 0; font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg); color: var(--text);
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        .container { flex: 1; padding: 40px 20px; max-width: 450px; margin: auto; }
+
+        .card {
+            background: var(--card); padding: 30px; border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-align: center;
+            border: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px;
+        }
+
+        .balance-box {
+            background: rgba(15, 23, 42, 0.6); padding: 25px;
+            border-radius: 16px; border: 1px dashed var(--primary); margin: 20px 0;
+        }
+
+        .balance-amount { font-size: 34px; font-weight: 800; font-family: 'Courier New', monospace; letter-spacing: -1px; }
+
+        .btn {
+            width: 100%; padding: 16px; border-radius: 12px; border: none;
+            font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 12px; font-size: 16px;
+        }
+
+        .btn-claim { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3); }
+        .btn-wd { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn:disabled { background: #475569; border: none; color: #94a3b8; cursor: not-allowed; transform: none; }
+
+        .payout-section { background: var(--card); border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .payouts-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; text-align: left; }
+        .payouts-table th { color: var(--primary); padding-bottom: 10px; border-bottom: 1px solid #334155; }
+        .payouts-table td { padding: 10px 0; border-bottom: 1px solid #334155; }
+        .status-pill { background: rgba(46, 204, 113, 0.2); color: #2ecc71; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; }
+
+        footer { text-align: center; padding: 30px; font-size: 12px; color: #64748b; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2 style="margin:0; color:var(--primary); font-size: 28px;">CryptoCloud</h2>
+        <p style="color:#94a3b8; font-size: 14px; margin-top: 5px;">Sistem Penambangan Bitcoin Awan</p>
+
+        <div class="balance-box">
+            <span style="font-size: 10px; letter-spacing: 2px; color:#94a3b8; text-transform: uppercase;">Estimasi Saldo Tambang</span>
+            <div class="balance-amount" id="displaySaldo">0.00000000</div>
+            <span style="color:var(--primary); font-size: 13px; font-weight: bold;">BTC (Bitcoin)</span>
+        </div>
+
+        <button class="btn btn-claim" id="btnClaim" onclick="startMining()">Mulai Klaim Satoshi</button>
+        <button class="btn btn-wd" onclick="requestWithdraw()">Tarik Saldo (Withdraw)</button>
+        <div id="status-msg" style="margin-top:20px; font-size:14px; font-weight: 500;"></div>
+    </div>
+
+    <div class="payout-section">
+        <h4 style="margin: 0; font-size: 16px;">Penarikan Real-Time</h4>
+        <table class="payouts-table">
+            <thead>
+                <tr>
+                    <th>Wallet ID</th>
+                    <th>Jumlah</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="payoutTable">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 CryptoCloud Mining Global.<br>
+    Batas Minimum Penarikan: 0.00050000 BTC<br>
+    <a href="#" style="color:#64748b; text-decoration: none;">Terms</a> | <a href="#" style="color:#64748b; text-decoration: none;">Privacy</a>
+</footer>
+
+<script>
+    // --- LOGIKA SALDO ---
+    let btcSaldo = parseFloat(localStorage.getItem('user_cloud_balance')) || 0;
+    document.getElementById('displaySaldo').innerText = btcSaldo.toFixed(8);
+
+    function startMining() {
+        // IKLAN 2: SMARTLINK MONETAG ANDA
+        const smartLink = "https://otieu.com/4/10307687";
+        window.open(smartLink, '_blank');
+
+        const btn = document.getElementById('btnClaim');
+        const msg = document.getElementById('status-msg');
+        
+        btn.disabled = true;
+        let timeLeft = 15;
+        
+        let countdown = setInterval(() => {
+            timeLeft--;
+            msg.style.color = "#94a3b8";
+            msg.innerText = "Memverifikasi Hashrate... (" + timeLeft + "s)";
+            
+            if(timeLeft <= 0) {
+                clearInterval(countdown);
+                btcSaldo += 0.00000010; // Memberi 10 Satoshi
+                saveBalance();
+                btn.disabled = false;
+                msg.style.color = "#2ecc71";
+                msg.innerText = "Sukses! +0.00000010 BTC Masuk ke Saldo.";
+            }
+        }, 1000);
+    }
+
+    function saveBalance() {
+        document.getElementById('displaySaldo').innerText = btcSaldo.toFixed(8);
+        localStorage.setItem('user_cloud_balance', btcSaldo);
+    }
+
+    function requestWithdraw() {
+        if(btcSaldo < 0.0005) {
+            alert("Maaf! Saldo Anda belum cukup. Minimal penarikan adalah 0.00050000 BTC.");
+        } else {
+            let addr = prompt("Masukkan Alamat Wallet Bitcoin Anda:");
+            if(addr) alert("Permintaan Penarikan Berhasil! Proses verifikasi memakan waktu 24-48 jam.");
+        }
+    }
+
+    // --- SIMULASI PENARIKAN (FAKE LIVE DATA) ---
+    const mockWallets = ["bc1q8c...", "1BvBMs...", "3J98t1...", "bc1p0s...", "1Ez652..."];
+    function updateLivePayouts() {
+        const table = document.getElementById('payoutTable');
+        table.innerHTML = "";
+        for(let i=0; i<4; i++) {
+            let amount = (Math.random() * (0.0009 - 0.0005) + 0.0005).toFixed(8);
+            let wallet = mockWallets[Math.floor(Math.random() * mockWallets.length)];
+            table.innerHTML += `<tr>
+                <td>${wallet}</td>
+                <td>${amount} BTC</td>
+                <td><span class="status-pill">PAID</span></td>
+            </tr>`;
+        }
+    }
+    updateLivePayouts();
+    setInterval(updateLivePayouts, 25000); // Update data setiap 25 detik
+</script>
+
+</body>
+</html>
